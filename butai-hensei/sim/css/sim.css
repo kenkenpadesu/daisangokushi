@@ -1157,3 +1157,9 @@ button.mup-go { width: 100%; margin-top: 8px; }
 .mup-info { display: flex; flex-wrap: wrap; gap: 4px 16px; }
 body:not(.dark) .mup-tier { background: #ff4f9a; }
 body:not(.dark) .mup-tier.saved { background: #6b8fb3; }
+/* 戦法を選ぶ画面の「この条件で戦法を探す」と、おすすめ探しの結果の見出し */
+.picker-find { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 0 12px 8px; }
+.picker-find-go { min-height: 34px; }
+.picker-find-go:disabled { opacity: .45; }
+.picker-find .small { flex: 1 1 100%; margin: 0; }
+.mup-target { margin: 4px 0; font-size: 14px; font-weight: 700; }
