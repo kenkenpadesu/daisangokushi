@@ -48,6 +48,7 @@
   <h1>率土之濱　戦闘シミュレーター　β版</h1>
   <div class="top-btns">
     <button type="button" id="helpBtn" class="ghost lang-btn">使い方</button>
+    <button type="button" id="refBtn" class="ghost lang-btn">戦法表</button>
     <button type="button" id="langBtn" class="ghost lang-btn" aria-label="言語の切り替え">中文</button>
     <button type="button" id="themeBtn" class="ghost" aria-label="夜/昼の切り替え">🌙</button>
   </div>
@@ -101,10 +102,47 @@
         <option value="building">建築物あり</option>
       </select>
     </label>
-    <p class="small">武将カードを押すと、レベル・赤・兵力・配分を変えられます</p>
+    <label class="gm-check dummy-toggle"><input type="checkbox" id="dummyMode"><span>ダメージ測定（防御側を、反撃しない的にする）</span></label>
+    <div id="dummyBox" class="dummy-box" hidden>
+      <label>的の攻撃<input type="number" id="dmAtk" value="100" min="0" max="999" inputmode="numeric"></label>
+      <label>防御<input type="number" id="dmDef" value="200" min="0" max="999" inputmode="numeric"></label>
+      <label>知略<input type="number" id="dmStr" value="200" min="0" max="999" inputmode="numeric"></label>
+      <label>速度<input type="number" id="dmSpd" value="50" min="0" max="999" inputmode="numeric"></label>
+      <label>兵力<input type="number" id="dmTroops" value="10000" min="100" max="99999" step="100" inputmode="numeric"></label>
+      <p class="small">的は3人とも同じ能力値で、戦法を持たず行動もしません。施設の効果は付けません。結果の「戦法統計」で、戦法ごとの与ダメージを見られます。</p>
+    </div>
+    <label class="seed-row">シード
+      <input type="number" id="seed" min="1" max="999999" value="1" inputmode="numeric" aria-label="乱数の種（シード）">
+      <button type="button" id="seedRand" class="gm-btn-s" aria-label="シードをランダムにする">🎲</button>
+    </label>
+    <p class="small">武将カードを押すと、レベル・赤・兵力・配分を変えられます。シードが同じなら、同じ戦闘が何度でも再現されます</p>
   </section>
 
   <button type="button" id="runBtn" class="primary">戦わせる</button>
+  <div class="mup-ctl">
+    <button type="button" id="mupBtn" class="ghost">実戦勝率（全部の相手と戦わせる）</button>
+    <label class="small">各<select id="mupRepeat"><option value="5" selected>5</option><option value="10">10</option><option value="30">30</option></select>戦</label>
+  </div>
+  <div class="mup-ctl opt-ctl">
+    <span class="small">おすすめ探し：攻撃側の</span>
+    <select id="optPos" aria-label="枠"><option value="0">本営</option><option value="1">中衛</option><option value="2">前衛</option></select>
+    <span class="small">の</span>
+    <select id="optKind" aria-label="探すもの"><option value="t2">第二戦法</option><option value="t3" selected>第三戦法</option><option value="hero">武将</option></select>
+    <label class="small">各<select id="optRepeat"><option value="3" selected>3</option><option value="5">5</option><option value="10">10</option></select>戦</label>
+    <button type="button" id="optBtn" class="ghost">総当たりで探す</button>
+  </div>
+  <section id="optimize" class="matchup" hidden>
+    <h2>おすすめ探し</h2>
+    <p id="optSummary" class="small"></p>
+    <p class="small">今の防御側を相手に、選んだ枠だけを入れ替えて戦わせた結果です。勝率→相手に与えた損害の順に並んでいます。「使う」で攻撃側に反映します。</p>
+    <div id="optList" class="mup-list"></div>
+  </section>
+  <section id="matchup" class="matchup" hidden>
+    <h2>実戦勝率</h2>
+    <p id="mupSummary" class="small"></p>
+    <p class="small">攻撃側の部隊を、保存した部隊とTier表の部隊すべてと戦わせた結果です。勝率の低い順に並んでいます。「相手にする」で防御側に入れて、詳しく見られます。</p>
+    <div id="mupList" class="mup-list"></div>
+  </section>
   <div id="status" class="status" aria-live="polite"></div>
   <progress id="progress" class="progress" max="1" value="0" hidden></progress>
 
@@ -127,6 +165,7 @@
     </div>
     <div class="bv-slider">
       <label for="turnSlider" class="bv-slider-head"><span>表示するターン</span><span class="bv-turn"></span></label>
+      <button type="button" id="playBtn" class="gm-btn-s play-btn" aria-label="戦闘を再生">▶ 再生</button>
       <input type="range" id="turnSlider" min="0" max="1" value="1">
       <div class="bv-ticks"></div>
     </div>
@@ -141,6 +180,7 @@
     <div class="sv-tabs" role="tablist">
       <button type="button" class="sv-tab on" data-tab="hero" role="tab">武将統計</button>
       <button type="button" class="sv-tab" data-tab="skill" role="tab">戦法統計</button>
+      <button type="button" class="sv-tab" data-tab="round" role="tab">ターン別</button>
       <span class="sv-note"></span>
     </div>
     <div class="sv-body"></div>
@@ -167,6 +207,15 @@
     <div class="picker-filters" id="pickerFilters"></div>
     <ul id="pickerList" class="picker-list"></ul>
   </form>
+</dialog>
+<dialog id="refDialog" class="picker ref-dialog">
+  <div class="picker-box">
+    <div class="picker-head"><h2>戦法の早見表</h2><button type="button" id="refClose" class="ghost" aria-label="閉じる">✕</button></div>
+    <input type="search" id="refSearch" class="picker-search" placeholder="戦法名・武将名・説明で検索" aria-label="戦法を検索">
+    <div id="refChips" class="picker-chips"></div>
+    <p id="refCount" class="small"></p>
+    <div id="refList" class="ref-list"></div>
+  </div>
 </dialog>
 <dialog id="helpDialog" class="picker help-dialog">
   <div class="picker-box">
