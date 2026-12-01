@@ -110,21 +110,23 @@
     <span class="mup-box-title">全部隊と対戦</span>
     <label>自分の部隊は<select id="mupSide" aria-label="自分の部隊の側"><option value="A" selected>攻撃側</option><option value="D">防御側</option></select></label>
     <label>各<select id="mupRepeat"><option value="3" selected>3</option><option value="5">5</option><option value="10">10</option></select>戦</label>
-    <p class="small">自分の部隊を、Tier表と保存した部隊すべてと戦わせます</p>
+    <div id="mupOppBox" class="opp-box"></div>
+    <p class="small">自分の部隊を、選んだ相手（Tier表と保存した部隊）すべてと戦わせます</p>
   </section>
   <button type="button" id="mupBtn" class="primary mup-go">全部隊と対戦</button>
   <section class="settings mup-box" aria-label="おすすめ武将探し">
     <span class="mup-box-title">おすすめ武将探し</span>
     <label>攻撃側の<select id="optPos" aria-label="枠"><option value="0">本営</option><option value="1">中衛</option><option value="2">前衛</option></select>の武将</label>
     <label>各<select id="optRepeat"><option value="3" selected>3</option><option value="5">5</option><option value="10">10</option></select>戦</label>
-    <p class="small">選んだ枠の武将だけを入れ替えて（戦法はそのまま）、今の防御側に強い武将を探します。戦法は、攻撃側の戦法を選ぶ画面の「この条件で戦法を探す」から探せます</p>
+    <div id="optOppBox" class="opp-box"></div>
+    <p class="small">選んだ枠の武将だけを入れ替えて（戦法はそのまま）、選んだ相手に強い武将を探します。戦法は、攻撃側の戦法を選ぶ画面の「この条件で戦法を探す」から探せます（相手の選択は共通です）</p>
   </section>
   <button type="button" id="optBtn" class="primary mup-go">武将を探す</button>
   <section id="optimize" class="matchup" hidden>
     <div class="mup-head"><h2>おすすめ探し</h2><button type="button" class="ghost mup-close" data-close="optimize" aria-label="閉じる">✕</button></div>
     <p id="optTarget" class="mup-target"></p>
     <p id="optSummary" class="small"></p>
-    <p class="small">今の防御側を相手に、1つだけを入れ替えて戦わせた結果です。勝率→相手に与えた損害の順に並んでいます。「使う」で攻撃側に反映します。</p>
+    <p class="small">選んだ相手と、1つだけを入れ替えて戦わせた結果です（相手が複数なら平均）。勝率→相手に与えた損害の順に並んでいます。「使う」で攻撃側に反映します。</p>
     <div id="optList" class="mup-list"></div>
   </section>
   <section id="matchup" class="matchup" hidden>
