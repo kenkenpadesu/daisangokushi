@@ -106,19 +106,21 @@
   </section>
 
   <button type="button" id="runBtn" class="primary">戦わせる</button>
-  <div class="mup-ctl">
-    <label class="small">自分の部隊は<select id="mupSide" aria-label="自分の部隊の側"><option value="A" selected>攻撃側</option><option value="D">防御側</option></select></label>
-    <label class="small">各<select id="mupRepeat"><option value="5" selected>5</option><option value="10">10</option><option value="30">30</option></select>戦</label>
-    <button type="button" id="mupBtn" class="gm-btn-s mup-go">全部隊と対戦</button>
-  </div>
-  <div class="mup-ctl opt-ctl">
-    <span class="small">おすすめ戦法探し：攻撃側の</span>
-    <select id="optPos" aria-label="枠"><option value="0">本営</option><option value="1">中衛</option><option value="2">前衛</option></select>
-    <span class="small">の</span>
-    <select id="optKind" aria-label="探すもの"><option value="t2">第二戦法</option><option value="t3" selected>第三戦法</option><option value="hero">武将</option></select>
-    <label class="small">各<select id="optRepeat"><option value="3" selected>3</option><option value="5">5</option><option value="10">10</option></select>戦</label>
-    <button type="button" id="optBtn" class="gm-btn-s mup-go">探す</button>
-  </div>
+  <section class="settings mup-box" aria-label="全部隊と対戦">
+    <span class="mup-box-title">全部隊と対戦</span>
+    <label>自分の部隊は<select id="mupSide" aria-label="自分の部隊の側"><option value="A" selected>攻撃側</option><option value="D">防御側</option></select></label>
+    <label>各<select id="mupRepeat"><option value="5" selected>5</option><option value="10">10</option><option value="30">30</option></select>戦</label>
+    <p class="small">自分の部隊を、Tier表と保存した部隊すべてと戦わせます</p>
+  </section>
+  <button type="button" id="mupBtn" class="primary mup-go">全部隊と対戦</button>
+  <section class="settings mup-box" aria-label="おすすめ戦法探し">
+    <span class="mup-box-title">おすすめ戦法探し</span>
+    <label>攻撃側の<select id="optPos" aria-label="枠"><option value="0">本営</option><option value="1">中衛</option><option value="2">前衛</option></select>の</label>
+    <label><select id="optKind" aria-label="探すもの"><option value="t2">第二戦法</option><option value="t3" selected>第三戦法</option><option value="hero">武将</option></select></label>
+    <label>各<select id="optRepeat"><option value="3" selected>3</option><option value="5">5</option><option value="10">10</option></select>戦</label>
+    <p class="small">選んだ枠だけを総当たりで入れ替えて、今の防御側に強いものを探します</p>
+  </section>
+  <button type="button" id="optBtn" class="primary mup-go">探す</button>
   <section id="optimize" class="matchup" hidden>
     <div class="mup-head"><h2>おすすめ戦法探し</h2><button type="button" class="ghost mup-close" data-close="optimize" aria-label="閉じる">✕</button></div>
     <p id="optSummary" class="small"></p>

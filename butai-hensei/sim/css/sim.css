@@ -1136,9 +1136,24 @@ body:not(.dark) .mup-fill { background: #ff4f9a; }
 .play-btn { margin: 4px 0; }
 .bv-side .gm-hpbar span, .bv-side .bv-hp span { transition: width .6s ease; }
 /* 全部隊と対戦・おすすめ戦法探し：実行ボタンは設定の右、結果欄は右上に閉じる */
-.mup-go { min-width: 120px; min-height: 36px; font-size: 14px; }
+.mup-box { align-items: center; margin-top: 12px; }
+.mup-box-title { font-size: 14px; font-weight: 700; }
+.mup-box .small { margin: 0; }
+button.mup-go { width: 100%; margin-top: 8px; }
 .mup-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .mup-head h2 { margin: 0; }
 .mup-close { flex: none; min-width: 36px; min-height: 36px; }
 .mup-acts { display: flex; align-items: center; gap: 6px; justify-content: flex-end; }
 .mup-acts select { min-height: 30px; }
+/* 全部隊と対戦：Tierの印と「詳しく」 */
+.mup-tier { display: inline-block; min-width: 34px; margin-right: 6px; padding: 0 5px; border-radius: 4px; background: #7a5a1e; color: #fff; font-size: 11px; text-align: center; }
+.mup-tier.saved { background: #3f5f7a; }
+.mup-more { grid-column: 1 / -1; font-size: 12px; }
+.mup-more summary { cursor: pointer; opacity: .8; }
+.mup-members { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 6px; margin: 6px 0; }
+.mup-member { display: flex; flex-direction: column; gap: 2px; padding: 6px; border: 1px solid rgba(128,128,128,.3); border-radius: 6px; }
+.mup-m-pos { font-size: 11px; opacity: .7; }
+.mup-m-hero { font-weight: 700; }
+.mup-info { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+body:not(.dark) .mup-tier { background: #ff4f9a; }
+body:not(.dark) .mup-tier.saved { background: #6b8fb3; }
