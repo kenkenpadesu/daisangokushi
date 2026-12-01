@@ -1135,3 +1135,10 @@ body:not(.dark) .mup-fill { background: #ff4f9a; }
 
 .play-btn { margin: 4px 0; }
 .bv-side .gm-hpbar span, .bv-side .bv-hp span { transition: width .6s ease; }
+/* 全部隊と対戦・おすすめ戦法探し：実行ボタンは設定の右、結果欄は右上に閉じる */
+.mup-go { min-width: 120px; min-height: 36px; font-size: 14px; }
+.mup-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.mup-head h2 { margin: 0; }
+.mup-close { flex: none; min-width: 36px; min-height: 36px; }
+.mup-acts { display: flex; align-items: center; gap: 6px; justify-content: flex-end; }
+.mup-acts select { min-height: 30px; }

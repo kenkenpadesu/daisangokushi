@@ -107,28 +107,28 @@
 
   <button type="button" id="runBtn" class="primary">戦わせる</button>
   <div class="mup-ctl">
-    <button type="button" id="mupBtn" class="ghost">実戦勝率（全部の相手と戦わせる）</button>
     <label class="small">自分の部隊は<select id="mupSide" aria-label="自分の部隊の側"><option value="A" selected>攻撃側</option><option value="D">防御側</option></select></label>
     <label class="small">各<select id="mupRepeat"><option value="5" selected>5</option><option value="10">10</option><option value="30">30</option></select>戦</label>
+    <button type="button" id="mupBtn" class="gm-btn-s mup-go">全部隊と対戦</button>
   </div>
   <div class="mup-ctl opt-ctl">
-    <span class="small">おすすめ探し：攻撃側の</span>
+    <span class="small">おすすめ戦法探し：攻撃側の</span>
     <select id="optPos" aria-label="枠"><option value="0">本営</option><option value="1">中衛</option><option value="2">前衛</option></select>
     <span class="small">の</span>
     <select id="optKind" aria-label="探すもの"><option value="t2">第二戦法</option><option value="t3" selected>第三戦法</option><option value="hero">武将</option></select>
     <label class="small">各<select id="optRepeat"><option value="3" selected>3</option><option value="5">5</option><option value="10">10</option></select>戦</label>
-    <button type="button" id="optBtn" class="ghost">総当たりで探す</button>
+    <button type="button" id="optBtn" class="gm-btn-s mup-go">探す</button>
   </div>
   <section id="optimize" class="matchup" hidden>
-    <h2>おすすめ探し</h2>
+    <div class="mup-head"><h2>おすすめ戦法探し</h2><button type="button" class="ghost mup-close" data-close="optimize" aria-label="閉じる">✕</button></div>
     <p id="optSummary" class="small"></p>
     <p class="small">今の防御側を相手に、選んだ枠だけを入れ替えて戦わせた結果です。勝率→相手に与えた損害の順に並んでいます。「使う」で攻撃側に反映します。</p>
     <div id="optList" class="mup-list"></div>
   </section>
   <section id="matchup" class="matchup" hidden>
-    <h2>実戦勝率</h2>
+    <div class="mup-head"><h2>全部隊と対戦</h2><button type="button" class="ghost mup-close" data-close="matchup" aria-label="閉じる">✕</button></div>
     <p id="mupSummary" class="small"></p>
-    <p class="small">攻撃側に組んだ自分の部隊を、保存した部隊とTier表の部隊すべてと戦わせた結果です（勝率は自分の部隊から見た数字）。勝率の低い順に並んでいます。「相手にする」で防御側に入れて、詳しく見られます。Tier表の部隊は、Lv50・赤なし・兵力上限、配分は武将ごとの振り先に全部、宝物と鍛造の効果はTier表のとおり（極・鍛造Lv11）で、実戦どおり戦法と通常攻撃を使います。</p>
+    <p id="mupNote" class="small"></p>
     <div id="mupList" class="mup-list"></div>
   </section>
   <div id="status" class="status" aria-live="polite"></div>
