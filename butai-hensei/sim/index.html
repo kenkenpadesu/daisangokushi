@@ -102,25 +102,13 @@
         <option value="building">建築物あり</option>
       </select>
     </label>
-    <label class="gm-check dummy-toggle"><input type="checkbox" id="dummyMode"><span>ダメージ測定（防御側を、反撃しない的にする）</span></label>
-    <div id="dummyBox" class="dummy-box" hidden>
-      <label>的の攻撃<input type="number" id="dmAtk" value="100" min="0" max="999" inputmode="numeric"></label>
-      <label>防御<input type="number" id="dmDef" value="200" min="0" max="999" inputmode="numeric"></label>
-      <label>知略<input type="number" id="dmStr" value="200" min="0" max="999" inputmode="numeric"></label>
-      <label>速度<input type="number" id="dmSpd" value="50" min="0" max="999" inputmode="numeric"></label>
-      <label>兵力<input type="number" id="dmTroops" value="10000" min="100" max="99999" step="100" inputmode="numeric"></label>
-      <p class="small">的は3人とも同じ能力値で、戦法を持たず行動もしません。施設の効果は付けません。結果の「戦法統計」で、戦法ごとの与ダメージを見られます。</p>
-    </div>
-    <label class="seed-row">シード
-      <input type="number" id="seed" min="1" max="999999" value="1" inputmode="numeric" aria-label="乱数の種（シード）">
-      <button type="button" id="seedRand" class="gm-btn-s" aria-label="シードをランダムにする">🎲</button>
-    </label>
-    <p class="small">武将カードを押すと、レベル・赤・兵力・配分を変えられます。シードが同じなら、同じ戦闘が何度でも再現されます</p>
+    <p class="small">武将カードを押すと、レベル・赤・兵力・配分を変えられます</p>
   </section>
 
   <button type="button" id="runBtn" class="primary">戦わせる</button>
   <div class="mup-ctl">
     <button type="button" id="mupBtn" class="ghost">実戦勝率（全部の相手と戦わせる）</button>
+    <label class="small">自分の部隊は<select id="mupSide" aria-label="自分の部隊の側"><option value="A" selected>攻撃側</option><option value="D">防御側</option></select></label>
     <label class="small">各<select id="mupRepeat"><option value="5" selected>5</option><option value="10">10</option><option value="30">30</option></select>戦</label>
   </div>
   <div class="mup-ctl opt-ctl">
@@ -140,7 +128,7 @@
   <section id="matchup" class="matchup" hidden>
     <h2>実戦勝率</h2>
     <p id="mupSummary" class="small"></p>
-    <p class="small">攻撃側の部隊を、保存した部隊とTier表の部隊すべてと戦わせた結果です。勝率の低い順に並んでいます。「相手にする」で防御側に入れて、詳しく見られます。</p>
+    <p class="small">攻撃側に組んだ自分の部隊を、保存した部隊とTier表の部隊すべてと戦わせた結果です（勝率は自分の部隊から見た数字）。勝率の低い順に並んでいます。「相手にする」で防御側に入れて、詳しく見られます。Tier表の部隊は、Lv50・赤なし・兵力上限、配分は武将ごとの振り先に全部、宝物と鍛造の効果はTier表のとおり（極・鍛造Lv11）で、実戦どおり戦法と通常攻撃を使います。</p>
     <div id="mupList" class="mup-list"></div>
   </section>
   <div id="status" class="status" aria-live="polite"></div>
