@@ -1169,3 +1169,23 @@ body:not(.dark) .mup-tier.saved { background: #6b8fb3; }
 .opp-cnt { min-width: 22px; padding: 0 6px; border-radius: 999px; background: rgba(128,128,128,.25); font-size: 11px; text-align: center; }
 .chip.on .opp-cnt { background: rgba(255,255,255,.3); }
 .opp-est { margin: 0; }
+/* 結果の各行：スマホで名前が細くならないよう、横に並べて入りきらなければ折り返す */
+.mup-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.mup-row .mup-name { flex: 1 1 auto; min-width: 0; }
+.mup-row .mup-group { margin-left: auto; }
+.mup-row .mup-bar { flex: 1 1 100%; }
+.mup-row .mup-pct { flex: 0 0 auto; }
+.mup-row .mup-acts { margin-left: auto; flex-wrap: wrap; }
+.mup-row > .gm-btn-s:last-child { margin-left: auto; }
+.mup-row .mup-more { flex: 1 1 100%; }
+.mup-about { font-size: 12px; margin: 4px 0 8px; }
+.mup-about summary { cursor: pointer; color: var(--muted); }
+.mup-about .small { margin: 4px 0 0; }
+@media (max-width: 600px) {
+  .matchup { padding: 10px; }
+  .mup-head h2 { font-size: 18px; }
+  .mup-row .mup-acts select { flex: 1 1 100%; }
+  .mup-row .mup-acts .gm-btn-s { flex: 1 1 0; }
+  .mup-row .mup-acts { flex: 1 1 100%; }
+  .mup-members { grid-template-columns: 1fr; }
+}
