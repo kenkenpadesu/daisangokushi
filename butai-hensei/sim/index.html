@@ -189,6 +189,24 @@
   <p class="footnote">戦闘計算は stzb_watcher の戦闘エンジン（2026-07時点のデータ）を元にしています。⚠＝発動条件の一部が未再現、✕＝データが無く使えない戦法。</p>
 </main>
 
+<dialog id="heroDialog" class="picker hero-dialog" aria-labelledby="heroDlgTitle">
+  <div class="hd-box">
+    <div class="hd-head">
+      <h2 id="heroDlgTitle">武将</h2>
+      <button type="button" class="ghost hd-x" id="heroDlgX" aria-label="閉じる">✕</button>
+    </div>
+    <div class="hd-tabs" role="tablist">
+      <button type="button" class="hd-tab" data-tab="detail" role="tab">詳細</button>
+      <button type="button" class="hd-tab" data-tab="alloc" role="tab">配分</button>
+    </div>
+    <div class="hd-body" id="heroDlgBody"></div>
+    <div class="hd-foot">
+      <button type="button" class="ghost hd-nav" id="heroDlgPrev">◀ 前の武将</button>
+      <button type="button" class="primary hd-close" id="heroDlgClose">閉じる</button>
+      <button type="button" class="ghost hd-nav" id="heroDlgNext">次の武将 ▶</button>
+    </div>
+  </div>
+</dialog>
 <dialog id="picker" class="picker">
   <form method="dialog" class="picker-box">
     <div class="picker-head">

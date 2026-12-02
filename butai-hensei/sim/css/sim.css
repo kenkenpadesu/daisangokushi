@@ -1189,3 +1189,21 @@ body:not(.dark) .mup-tier.saved { background: #6b8fb3; }
   .mup-row .mup-acts { flex: 1 1 100%; }
   .mup-members { grid-template-columns: 1fr; }
 }
+/* 武将の設定（モーダル）：閉じるのは ✕ と「閉じる」だけ。タブとボタンは上下に固定 */
+.hero-dialog { width: min(640px, 96vw); max-height: 92vh; }
+.hd-box { display: flex; flex-direction: column; max-height: 92vh; }
+.hd-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px 6px; }
+.hd-head h2 { margin: 0; font-size: 17px; font-family: var(--serif); }
+.hd-x { min-width: 40px; min-height: 40px; font-size: 18px; }
+.hd-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 0 12px 8px; }
+.hd-tab {
+  min-height: 42px; border: 1px solid var(--line); border-radius: 8px; background: transparent;
+  color: var(--muted); font-family: var(--serif); font-size: 16px; cursor: pointer;
+}
+.hd-tab.on { background: #d0503e; border-color: #d0503e; color: #fff; font-weight: 700; }
+.hd-body { flex: 1 1 auto; overflow-y: auto; -webkit-overflow-scrolling: touch; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.hd-body .gm-body { padding: 10px 12px; }
+.hd-foot { display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 6px; padding: 8px 12px 10px; }
+.hd-foot button { min-height: 44px; }
+.hd-nav { font-size: 13px; }
+body:not(.dark) .hd-tab.on { background: #ff4f9a; border-color: #ff4f9a; }
